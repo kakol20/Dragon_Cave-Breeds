@@ -1,11 +1,20 @@
 
 let main = {};
 let currentJsonReading = '';
+let currentBreedReading = '';
 async function getMainJson(debug = false) {
 	// console.log('Trying to get main json');
 	currentJsonReading = `https://raw.githubusercontent.com/kakol20/Dragon-Cave-JSON-Files/main/main.json`;
+	// currentJsonReading = `/test/testMain.json`;
+
 	const resMain = await fetch(`https://raw.githubusercontent.com/kakol20/Dragon-Cave-JSON-Files/main/main.json`);
-	if (!resMain.ok) throw new Error(`Error fetching main.json: ${resMain.status}`);
+	// const resMain = await fetch(`/test/testMain.json`);
+
+	if (!resMain.ok) {
+		currentJsonReading = `https://raw.githubusercontent.com/kakol20/Dragon-Cave-JSON-Files/main/main.json`;
+		// currentJsonReading = `/test/testMain.json`;
+		throw new Error(`Error fetching main.json: ${resMain.status}`)
+	};
 	main = await resMain.json();
 }
 

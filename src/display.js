@@ -63,11 +63,13 @@ function mainTable(portrait = false) {
 
 		for (const id of unfinished) {
 			output += `<span class="groupFlex">`
+			const multiDesc = Array.isArray(breeds[id].description);
+
 			for (const egg in breeds[id].name) {
 				output += `<a onclick="toggleHidden_unfinished('${id}')">`;
 				output += customImgElement(breeds[id].img[egg],
 					breeds[id].name[egg],
-					`${breeds[id].name[egg]}\n${breeds[id].description}`);
+					`${breeds[id].name[egg]}\n${multiDesc ? breeds[id].description[egg] : breeds[id].description}`);
 				output += `</a>`;
 			}
 			output += `</span>`;
@@ -107,6 +109,7 @@ function drawDragons(portrait = false) {
 	let growingDragons = false;
 	for (let i = 0; i < dragons.length; ++i) {
 		const breed = dragons[i];
+		// console.log(breed);
 
 		if (breed.view.length !== breed.adults) growingDragons = true;
 
@@ -143,6 +146,8 @@ function drawDragons(portrait = false) {
 			continue;
 		}
 
+		const multiDesc = Array.isArray(breeds[breed.id].description);
+
 		if (portrait) {
 			// ==== EGGS ====
 			for (const egg in breeds[breed.id].name) {
@@ -150,7 +155,7 @@ function drawDragons(portrait = false) {
 				output += `<td class="portraitTd"><a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
 				output += customImgElement(breeds[breed.id].img[egg],
 					breeds[breed.id].name[egg],
-					`${breeds[breed.id].name[egg]}\n${breeds[breed.id].description}`);
+					`${breeds[breed.id].name[egg]}\n${multiDesc ? breeds[breed.id].description[egg] : breeds[breed.id].description}`);
 				output += `</a></td>`;
 
 				// ==== DRAGONS ====
@@ -173,7 +178,8 @@ function drawDragons(portrait = false) {
 			for (const egg in breeds[breed.id].name) {
 				output += `<a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
 				output += customImgElement(breeds[breed.id].img[egg], breeds[breed.id].name[egg],
-					`${breeds[breed.id].name[egg]}\n${breeds[breed.id].description}`);
+					`${breeds[breed.id].name[egg]}\n${multiDesc ? breeds[id].description[egg] : breeds[id].description
+					}`);
 				output += `</a>`;
 
 				if (parseInt(egg) + 1 >= breeds[breed.id].name.length) continue;
@@ -200,9 +206,22 @@ function drawDragons(portrait = false) {
 function drawUnfinished(portrait = false, breed) {
 	let output = '';
 
+	const multiDesc = Array.isArray(breeds[breed.id].description);
+	// let descOut = multiDesc ? breeds[breed.id].description[0] : breeds[breed.id].description;
+	let descOut = '';
+	if (multiDesc) {
+		for (let i = 0; i < breeds[breed.id].description.length; ++i) {
+			descOut += breeds[breed.id].description[i];
+
+			if (i + 1 <= breeds[breed.id].description.length) descOut += `<br>`;
+		}
+	} else {
+		descOut = breeds[breed.id].description;
+	}
+
 	if (portrait) {
 		output += `<table id="${breed.id}_hide" hidden>`;
-		output += `<tr><th style="padding:5px;" colspan="2">${breeds[breed.id].description}</th></tr>`;
+		output += `<tr><th style="padding:5px;" colspan="2">${descOut}</th></tr>`;
 
 		// ==== EGGS ====
 		for (const egg in breeds[breed.id].name) {
@@ -223,7 +242,7 @@ function drawUnfinished(portrait = false, breed) {
 		output += `</table>`;
 	} else {
 		output += `<table id="${breed.id}_hide" hidden>`;
-		output += `<tr><th style="padding:5px;" colspan="2">${breeds[breed.id].description}</th></tr>`;
+		output += `<tr><th style="padding:5px;" colspan="2">${descOut}</th></tr>`;
 
 		// ==== EGGS ====
 		output += `<tr><td class="landscapeTd">`;
@@ -232,7 +251,7 @@ function drawUnfinished(portrait = false, breed) {
 		for (const egg in breeds[breed.id].name) {
 			output += `<a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
 			output += customImgElement(breeds[breed.id].img[egg], breeds[breed.id].name[egg],
-				`${breeds[breed.id].name[egg]}\n${breeds[breed.id].description}`);
+				`${breeds[breed.id].name[egg]}\n${descOut}`);
 			output += `</a>`;
 
 			if (parseInt(egg) + 1 >= breeds[breed.id].name.length) continue;
