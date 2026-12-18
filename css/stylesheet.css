@@ -1,239 +1,239 @@
 :root {
-	color-scheme: dark;
+  color-scheme: dark;
 
-	--light: #FFE4AF;
-	--dark: color-mix(in oklab, black, var(--light) 10%);
+  --light: #FFE4AF;
+  --dark: color-mix(in oklab, black, var(--light) 10%);
 
-	/* For Debugging */
-	/* --light: white; */
-	/* --dark: black; */
-	/* --background2: color-mix(in oklab, var(--ref1), var(--ref2) 100%); */
+  /* For Debugging */
+  /* --light: white; */
+  /* --dark: black; */
+  /* --background2: color-mix(in oklab, var(--ref1), var(--ref2) 100%); */
 
-	--ref1: light-dark(var(--light), var(--dark));
-	--ref2: light-dark(var(--dark), var(--light));
+  --ref1: light-dark(var(--light), var(--dark));
+  --ref2: light-dark(var(--dark), var(--light));
 
-	--background: color-mix(in oklab, var(--ref1), var(--ref2) 13.314%);
-	--foreground: color-mix(in oklab, var(--ref1), var(--ref2) 86.686%);
+  --background: color-mix(in oklab, var(--ref1), var(--ref2) 13.314%);
+  --foreground: color-mix(in oklab, var(--ref1), var(--ref2) 86.686%);
 
-	--background2: color-mix(in oklab, var(--ref1), var(--ref2) 9.985%);
+  --background2: color-mix(in oklab, var(--ref1), var(--ref2) 9.985%);
 
-	--backgroundFinal: linear-gradient(in oklab, var(--background), var(--background2));
-	/* --backgroundFinal: var(--background); */
+  --backgroundFinal: linear-gradient(in oklab, var(--background), var(--background2));
+  /* --backgroundFinal: var(--background); */
 }
 
 .backgroundImg {
-	position: relative;
-	width: 100%;
-	/* max-width: max-content; */
-	/* min-height: max-content; */
-	min-height: calc(100vh - 20px);
-	width: 100%;
+  position: relative;
+  width: 100%;
+  /* max-width: max-content; */
+  /* min-height: max-content; */
+  min-height: calc(100vh - 20px);
+  width: 100%;
 }
 
 .backgroundImg::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 
-	background-image: url("https://dragcave.net/image/0xmpe.gif");
-	background-size: contain;
-	background-position: center;
-	background-repeat: no-repeat;
-	background-attachment: fixed;
-	image-rendering: pixelated;
-	opacity: 0.1;
-	z-index: -1;
-	filter: blur(5px);
+  background-image: url("https://dragcave.net/image/0xmpe.gif");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+  opacity: 0.1;
+  z-index: -1;
+  filter: blur(5px);
 }
 
 .main {
-	position: relative;
-	z-index: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .dm-mono-regular {
-	font-family: "DM Mono", monospace;
-	font-weight: 400;
-	font-style: normal;
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .checkbox-label {
-	display: flex;
-	align-items: center;
-	gap: 2px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .checkboxes {
-	display: flex;
-	gap: 2.5px 5px;
-	align-items: flex-end;
-	flex-wrap: wrap;
+  display: flex;
+  gap: 2.5px 5px;
+  align-items: flex-end;
+  flex-wrap: wrap;
 }
 
 header {
-	display: flex;
-	gap: 2.5px 5px;
-	align-items: flex-end;
-	flex-wrap: wrap;
+  display: flex;
+  gap: 2.5px 5px;
+  align-items: flex-end;
+  flex-wrap: wrap;
 }
 
 html {
-	min-height: 100%;
+  min-height: 100%;
 }
 
 body {
-	font-family: 'DM Mono';
-	font-size: 14px;
+  font-family: 'DM Mono';
+  font-size: 14px;
 
-	padding: 10px;
-	/* line-height: 1.3; */
-	/* height: 100%; */
+  padding: 10px;
+  /* line-height: 1.3; */
+  /* height: 100%; */
 
-	/* Canvas: 18, CanvasText: 255 */
-	/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color */
-	color: var(--ref2);
-	background: var(--backgroundFinal);
-	background-repeat: no-repeat;
+  /* Canvas: 18, CanvasText: 255 */
+  /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/system-color */
+  color: var(--ref2);
+  background: var(--backgroundFinal);
+  background-repeat: no-repeat;
 }
 
 .isDisabled {
-	color: color-mix(in oklab, transparent, var(--ref2) 50%);
-	cursor: not-allowed;
-	text-decoration: none;
-	pointer-events: none;
+  color: color-mix(in oklab, transparent, var(--ref2) 50%);
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
 }
 
 textarea {
-	width: 95%;
+  width: 95%;
 }
 
 form {
-	font-weight: bold;
-	/* line-height: 1.3; */
+  font-weight: bold;
+  /* line-height: 1.3; */
 }
 
 table {
-	border-spacing: 2px;
+  border-spacing: 2px;
 }
 
 th,
 td {
-	border-collapse: collapse;
-	/* border-collapse: separate; */
-	/* border-radius: 5px; */
-	background-clip: content-box;
-	/* line-height: 1; */
+  border-collapse: collapse;
+  /* border-collapse: separate; */
+  /* border-radius: 5px; */
+  background-clip: content-box;
+  /* line-height: 1; */
 
-	text-align: center;
-	vertical-align: middle;
-	/* border: 1px solid var(--background); */
-	background: color-mix(in oklab, transparent, var(--foreground) 5%);
-	/* backdrop-filter: blur(3px); */
+  text-align: center;
+  vertical-align: middle;
+  /* border: 1px solid var(--background); */
+  background: color-mix(in oklab, transparent, var(--foreground) 5%);
+  /* backdrop-filter: blur(3px); */
 }
 
 th:first-of-type {
-	border-top-left-radius: 5px;
+  border-top-left-radius: 5px;
 }
 
 th:last-of-type {
-	border-top-right-radius: 5px;
+  border-top-right-radius: 5px;
 }
 
 tr:last-of-type td:first-of-type {
-	border-bottom-left-radius: 5px;
+  border-bottom-left-radius: 5px;
 }
 
 img {
-	image-rendering: pixelated;
-	image-rendering: -moz-crisp-edges;
-	vertical-align: text-bottom;
-	margin-top: 1px;
-	margin-bottom: 1px;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  vertical-align: text-bottom;
+  margin-top: 1px;
+  margin-bottom: 1px;
 }
 
 label {
-	position: relative;
-	left: 5px;
+  position: relative;
+  left: 5px;
 
-	display: inline-block;
-	vertical-align: middle;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 td {
-	text-align: center;
+  text-align: center;
 }
 
 input {
-	vertical-align: middle;
+  vertical-align: middle;
 }
 
 hr {
-	border: 1.5px solid var(--ref2);
-	width: calc(100% + 20px);
-	padding: none;
-	position: relative;
-	left: -10px;
-	border-collapse: collapse;
+  border: 1.5px solid var(--ref2);
+  width: calc(100% + 20px);
+  padding: none;
+  position: relative;
+  left: -10px;
+  border-collapse: collapse;
 }
 
 .tooltip {
-	position: relative;
-	display: inline-block;
+  position: relative;
+  display: inline-block;
 }
 
 .tooltip-box {
-	position: fixed;
-	z-index: 9999;
+  position: fixed;
+  z-index: 9999;
 
-	backdrop-filter: blur(3px);
-	background-color: color-mix(in oklab, transparent, var(--background) 50%);
-	padding: 4px;
-	border-radius: 5px;
-	color: var(--ref2);
-	border: 1px solid color-mix(in oklab, transparent, var(--ref2) 50%);
-	font-size: 12px;
+  backdrop-filter: blur(3px);
+  background-color: color-mix(in oklab, transparent, var(--background) 50%);
+  padding: 4px;
+  border-radius: 5px;
+  color: var(--ref2);
+  border: 1px solid color-mix(in oklab, transparent, var(--ref2) 50%);
+  font-size: 12px;
 
-	width: max-content;
-	max-width: calc(100vw - 20px);
+  width: max-content;
+  max-width: calc(100vw - 20px);
 
-	white-space: pre-wrap;
-	overflow-wrap: break-word;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 
-	pointer-events: none;
-	text-align: left;
-	line-height: normal;
+  pointer-events: none;
+  text-align: left;
+  line-height: normal;
 }
 
 .galleryFlex {
-	display: flex;
-	gap: 2.5px 5px;
-	align-items: flex-end;
-	flex-wrap: wrap;
-	justify-content: center;
+  display: flex;
+  gap: 2.5px 5px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .groupFlex {
-	display: flex;
-	gap: 0;
+  display: flex;
+  gap: 0;
 }
 
 .portraitTd {
-	padding-left: 2px;
-	padding-right: 2px;
-	padding-top: 1px;
-	padding-bottom: 1px;
+  padding-left: 2px;
+  padding-right: 2px;
+  padding-top: 1px;
+  padding-bottom: 1px;
 }
 
 .landscapeTd {
-	padding-left: 2px;
-	padding-right: 2px;
-	padding-top: 1px;
-	padding-bottom: 1px;
+  padding-left: 2px;
+  padding-right: 2px;
+  padding-top: 1px;
+  padding-bottom: 1px;
 }
 
 .sig {
-	max-width: 100%;
+  max-width: 100%;
 }
