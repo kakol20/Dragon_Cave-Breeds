@@ -82,6 +82,7 @@ async function getBreedsJson(debug = false) {
 let rateLimit = {};
 let rateLimitReset = 0;
 async function checkRateLimit(debug = false) {
+	currentJsonReading = 'https://api.github.com/rate_limit';
 	const response = await fetch('https://api.github.com/rate_limit');
 	if (!response.ok) throw new Error(`Error fetching rate limit: https://api.github.com/rate_limit`);
 
@@ -129,6 +130,7 @@ async function getJsonRepo(begin = false, debug = false) {
 		return;
 	}
 
+	currentJsonReading = main.jsonRepo;
 	const response = await fetch(main.jsonRepo);
 	if (!response.ok) throw new Error(`Error fetching jsonRepo: ${response.status}`);
 
