@@ -206,9 +206,6 @@ function drawDragons(portrait = false) {
 function drawUnfinished(portrait = false, breed) {
 	let output = '';
 
-	currentJsonReading = `${breed.id}`;
-	currentJsonReading = `breeds[${breed.id}].description`;
-
 	const multiDesc = Array.isArray(breeds[breed.id].description);
 	// let descOut = multiDesc ? breeds[breed.id].description[0] : breeds[breed.id].description;
 	let descOut = '';
@@ -227,23 +224,15 @@ function drawUnfinished(portrait = false, breed) {
 		output += `<tr><th style="padding:5px;" colspan="2">${descOut}</th></tr>`;
 
 		// ==== EGGS ====
-		currentJsonReading = `breeds[${breed.id}].name`;
 		for (const egg in breeds[breed.id].name) {
-
 			output += '<tr>';
 			output += `<td class="portraitTd" style="border-bottom-right-radius:0;">`;
-
-			currentJsonReading = `breeds[${breed.id}].encyclopedia`;
 			output += `<a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
-
-			currentJsonReading = `breeds[${breed.id}].img[${egg}], breeds[${breed.id}].name[${egg}]`
 			output += customImgElement(breeds[breed.id].img[egg], breeds[breed.id].name[egg], breeds[breed.id].name[egg]);
-
 			output += `</a></td>`;
 
 			// ==== DRAGONS ====
 			if (egg === '0') {
-				currentJsonReading = `breeds[${breed.id}].name`;
 				output += `<td rowspan="${breeds[breed.id].name.length}" class="portraitTd" style="border-bottom-right-radius:5px;">`;
 				output += showIndivDragons(breed);
 				output += `</td>`;
@@ -252,7 +241,6 @@ function drawUnfinished(portrait = false, breed) {
 		}
 		output += `</table>`;
 	} else {
-		currentJsonReading = `${breed.id}`;
 		output += `<table id="${breed.id}_hide" hidden>`;
 		output += `<tr><th style="padding:5px;" colspan="2">${descOut}</th></tr>`;
 
@@ -260,15 +248,10 @@ function drawUnfinished(portrait = false, breed) {
 		output += `<tr><td class="landscapeTd">`;
 		output += `<span class="galleryFlex>"`;
 
-		currentJsonReading = `breeds[${breed.id}].name`;
 		for (const egg in breeds[breed.id].name) {
-			currentJsonReading = `breeds[${breed.id}].encyclopedia`;
 			output += `<a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
-
-			currentJsonReading = `breeds[${breed.id}].img[${egg}], breeds[${breed.id}].name[${egg}]`;
 			output += customImgElement(breeds[breed.id].img[egg], breeds[breed.id].name[egg],
 				`${breeds[breed.id].name[egg]}\n${descOut}`);
-
 			output += `</a>`;
 
 			if (parseInt(egg) + 1 >= breeds[breed.id].name.length) continue;
@@ -340,13 +323,8 @@ function drawHidden_finished(style, fullWidth = false) {
 		for (let i = page * finished_maxDisplay; i < maxIndex; ++i) {
 			const id = finished[i];
 			pageOut += `<span class="groupFlex">`
-
-			currentJsonReading = `breeds[${id}].name`;
 			for (const egg in breeds[id].name) {
-				currentJsonReading = `breeds[${id}].encyclopedia`;
 				pageOut += `<a href="${breeds[id].encyclopedia}" target="_blank">`;
-
-				currentJsonReading = `breeds[${id}].img[${egg}], breeds[${id}].name[${egg}]`;
 				pageOut += customImgElement(breeds[id].img[egg], breeds[id].name[egg],
 					`${breeds[id].name[egg]}\n${breeds[id].description}`);
 				pageOut += `</a>`;
