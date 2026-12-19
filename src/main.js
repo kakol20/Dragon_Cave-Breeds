@@ -29,7 +29,15 @@ async function run() {
 	} catch (err) {
 		// console.trace();
 		console.error(err);
-		document.getElementById('output').innerHTML = `<p>${err}<br>${currentJsonReading}<br>Reloading in 5 seconds</p>`;
+		let output = `<span>`;
+		output += `<br>${err.name}`;
+		output += `<br>${err.message}`;
+		output += `<br>${err.cause}`;
+		// output += `<br>${err.fileName}`;
+		// output += `<br>${currentJsonReading}`;
+		output += `<br>Reloading in 5 seconds</span>`;
+
+		document.getElementById('output').innerHTML = output;
 		await sleep(5 * 1000);
 		if (document.getElementById('pauseReload')?.checked) return;
 		customReload();
