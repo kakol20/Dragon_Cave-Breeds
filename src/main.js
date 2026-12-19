@@ -30,11 +30,11 @@ async function run() {
 		// console.trace();
 		console.error(err);
 		let output = `<span>`;
-		output += `<br>${err.name}`;
+		output += `${err.name}`;
 		output += `<br>${err.message}`;
 		output += `<br>${err.cause}`;
-		// output += `<br>${err.fileName}`;
-		// output += `<br>${currentJsonReading}`;
+		output += `<br>${err.fileName}`;
+		output += `<br>${err.lineNumber}`;
 		output += `<br>Reloading in 5 seconds</span>`;
 
 		document.getElementById('output').innerHTML = output;
