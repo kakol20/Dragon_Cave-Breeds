@@ -178,7 +178,7 @@ function drawDragons(portrait = false) {
 			for (const egg in breeds[breed.id].name) {
 				output += `<a href="${breeds[breed.id].encyclopedia}" target="_blank">`;
 				output += customImgElement(breeds[breed.id].img[egg], breeds[breed.id].name[egg],
-					`${breeds[breed.id].name[egg]}\n${multiDesc ? breeds[id].description[egg] : breeds[id].description
+					`${breeds[breed.id].name[egg]}\n${multiDesc ? breeds[breed.id].description[egg] : breeds[breed.id].description
 					}`);
 				output += `</a>`;
 
